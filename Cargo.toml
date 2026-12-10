@@ -1,0 +1,22 @@
+[workspace]
+members = [".", "agent"]
+resolver = "2"
+
+[package]
+name = "mote"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "A tiny, fast sandbox: every command gets its own microVM, cloned from a memory snapshot."
+
+[dependencies]
+kvm-ioctls = "0.25"
+kvm-bindings = { version = "0.14", features = ["fam-wrappers"] }
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
